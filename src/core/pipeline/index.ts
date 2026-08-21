@@ -6,6 +6,7 @@ import { SimpleDependencyGraphBuilder } from '../graph/index.js';
 import { isTestEntry, isConfigEntry, isCommonEntryPoint } from '../utils/entry-detector.js';
 import fs from 'fs/promises';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
 export interface AnalysisPipeline {
   run(context: AnalysisContext, analyzers: Analyzer[]): Promise<AnalysisResult>;
@@ -268,9 +269,21 @@ export class DefaultAnalysisPipeline implements AnalysisPipeline {
       // Ignore git analysis errors
     }
 
+    let packageVersion = '0.0.0';
+    try {
+      const currentDir = path.dirname(fileURLToPath(import.meta.url));
+      const packageJsonPath = path.join(currentDir, '..', '..', '..', 'package.json');
+      const packageJson = JSON.parse(await fs.readFile(packageJsonPath, 'utf8'));
+      if (packageJson.version) {
+        packageVersion = packageJson.version;
+      }
+    } catch {
+      // fallback to 0.0.0
+    }
+
     return {
       summary: {
-        version: '0.1.0',
+        version: packageVersion,
         repository: {
           filesScanned: sourceFiles.length,
           filesParsed,
