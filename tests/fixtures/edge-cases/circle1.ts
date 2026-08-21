@@ -1,0 +1,1 @@
+import { c2 } from "./circle2"; export const c1 = 1;

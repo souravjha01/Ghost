@@ -1,0 +1,10 @@
+{
+  "name": "edge-cases",
+  "main": "main.ts",
+  "bin": {
+    "cli": "app.ts"
+  },
+  "exports": {
+    ".": "./use-barrel.ts"
+  }
+}

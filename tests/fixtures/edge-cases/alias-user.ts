@@ -1,0 +1,1 @@
+import { aliasUsed } from "@alias/alias-target"; console.log(aliasUsed);

@@ -1,0 +1,1 @@
+async function load() { await import("./dynamic-target"); }
