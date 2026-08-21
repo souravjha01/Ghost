@@ -1,6 +1,6 @@
 {
   "name": "ghost-analyzer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A deterministic JavaScript/TypeScript static-analysis CLI to detect dead or unnecessary code.",
   "type": "module",
   "main": "./dist/core/index.js",
