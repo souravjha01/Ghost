@@ -2,6 +2,8 @@ import React from 'react';
 import { render } from 'ink';
 import { App } from './components/App.js';
 import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
 import { DefaultAnalysisPipeline } from '../core/pipeline/index.js';
 import { AnalysisResult } from '../core/models/types.js';
 import { DeadFileAnalyzer, UnusedExportAnalyzer, CircularDependencyAnalyzer, UnusedDependencyAnalyzer, UnresolvedImportAnalyzer } from '../core/analyzers/index.js';
@@ -65,7 +67,14 @@ Options:
   }
 
   if (args.includes('--version') || args.includes('-v') || (positionalArgs.length > 0 && positionalArgs[0] === 'version')) {
-    console.log('Ghost v0.1.0');
+    try {
+      const currentDir = path.dirname(fileURLToPath(import.meta.url));
+      const packageJsonPath = path.join(currentDir, '..', '..', 'package.json');
+      const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
+      console.log(`Ghost v${packageJson.version}`);
+    } catch {
+      console.log('Ghost v0.0.0 (unknown version)');
+    }
     return;
   }
 
